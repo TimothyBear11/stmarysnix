@@ -19,11 +19,27 @@
   # Auto-login the media user so volunteers don't need a password on boot
   services.displayManager.autoLogin = {
     enable = true;
-    user = "media";
+    user = "stmarys";
+  };
+
+  services.openssh.enable = true;
+  services.tailscale.enable = true;
+
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
   };
 
   # Define the media user account
-  users.users.media = {
+  users.users.stmarys = {
     isNormalUser = true;
     description = "Church Media Desk";
     extraGroups = [
@@ -32,7 +48,7 @@
       "video"
       "audio"
     ];
-    # You can set an initial password here if needed, or do it via `passwd`
+    hashedPassword = "$6$wqndhOItOW87dDSs$/Y2cQ4kWM3x6Kr6FmhCXCKLCUkP4p4KKlH/jR52pj9uojzzza8Wtql7k.eYP6z2xecHQmN09t9tZLVgsnlfqH.";
   };
 
   # The exact tools they need—rock solid from the stable channel
@@ -41,6 +57,7 @@
     pkgs.openswitcher
     pkgs.kitty # A reliable terminal just in case you ever need to SSH/remote in
     pkgs.floorp-bin
+    pkgs.tailscale
   ];
 
   # Weekly auto-upgrades to keep things safe without breaking Sunday morning
